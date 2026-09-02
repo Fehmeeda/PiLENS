@@ -1,4 +1,4 @@
-# PiLENS: Manual for PiLENS, a Lightweight CNN for piRNA Prediction
+# PiLENS: A Lightweight Embedding and 1D Convolutional Neural Network for piRNA Classification
 
 ## 1. Introduction
 
