@@ -65,8 +65,7 @@ Datasets/{Species}_nega_samples.fa
 
 Species names are read directly from the filenames -- any number of
 species, any names, no fixed list. Both `run_within_species.py` and
-`run_cross_species.py` read from this same folder; there is no separate
-splits/folds directory to prepare.
+`run_cross_species.py` read from this same folder.
 
 ## 4. Usage
 
