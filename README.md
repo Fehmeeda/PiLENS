@@ -8,7 +8,7 @@
 **Affiliation:** Department of Biomedical & Robotics Engineering, Incheon National University, Incheon, Republic of Korea
 **Corresponding authors:** Hyun-Myung Woo ([hmwoo@inu.ac.kr](mailto:hmwoo@inu.ac.kr)) and Hyundoo Jeong ([hdj@inu.ac.kr](mailto:hdj@inu.ac.kr))
 
-> **Status:** This work is currently **under review** at *Computational Biology and Chemistry* (Elsevier). The code and results here may change as the manuscript is revised.
+> **Status:** This work is currently **under review** at *Computational Biology and Chemistry* (Elsevier).
 
 <p align="center">
   <img src="vignettes/Graphical_Abstract.png" alt="Graphical abstract of PiLENS" width="100%">
