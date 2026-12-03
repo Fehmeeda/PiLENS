@@ -107,9 +107,9 @@ cross-validation, no pre-made folds):
 1. **80% train+val / 20% test**, stratified by class.
 2. The 80% train+val portion is further split **80% train / 20%
    validation**, stratified. The validation split is used only for early
-   stopping -- it never touches the test set.
+   stopping.
 
-A fresh PirEmbed model is trained from scratch on the resulting train
+A fresh PiLENS model is trained from scratch on the resulting train
 split and evaluated once on the test split. Results are reported directly
 as a single train/test outcome, not an average over multiple runs.
 
