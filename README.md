@@ -58,7 +58,6 @@ PiLENS/
 ├── README.md                  -- this manual
 ├── requirements.txt
 ├── .gitignore
-├── check_dimensions.py        -- prints the tensor shape at every model layer
 │
 ├── vignettes/                 -- graphical abstract and model architecture
 │   ├── Graphical_Abstract.png
