@@ -1,8 +1,33 @@
 # PiLENS: A Lightweight Embedding and 1D Convolutional Neural Network for piRNA Classification
 
+![Status](https://img.shields.io/badge/status-under%20review-orange)
+![Journal](https://img.shields.io/badge/journal-Computational%20Biology%20and%20Chemistry-blue)
+![Python](https://img.shields.io/badge/python-3.13-green)
+
+**Authors:** Fehmeeda Mustafa, Hyun-Myung Woo\*, and Hyundoo Jeong\*
+**Affiliation:** Department of Biomedical & Robotics Engineering, Incheon National University, Incheon, Republic of Korea
+**Corresponding authors:** Hyun-Myung Woo ([hmwoo@inu.ac.kr](mailto:hmwoo@inu.ac.kr)) and Hyundoo Jeong ([hdj@inu.ac.kr](mailto:hdj@inu.ac.kr))
+
+> **Status:** This work is currently **under review** at *Computational Biology and Chemistry* (Elsevier). The code and results here may change as the manuscript is revised.
+
+<p align="center">
+  <img src="assets/graphical_abstract.png" alt="Graphical abstract of PiLENS" width="100%">
+</p>
+<p align="center"><em>Graphical abstract.</em></p>
+
+## Citation
+
+A citation will be added here once the paper is published. In the meantime, please refer to this repository and the authors listed above.
+
 ## 1. Introduction
 
-This repository implements piRNA prediction using **PiLENS**, a k-mer embedding-based 1D convolutional neural network (CNN).
+This repository implements piRNA prediction using **PiLENS**, a k-mer
+embedding-based 1D convolutional neural network (CNN).
+
+<p align="center">
+  <img src="assets/methodology.png" alt="PiLENS methodology and architecture" width="100%">
+</p>
+<p align="center"><em>Figure 1. Overview of the PiLENS methodology: sequence encoding, embedding, 1D convolution, and classification.</em></p>
 
 Before running any experiment, make sure your environment has Python 3.13
 and the packages listed in `requirements.txt` (torch, numpy, scikit-learn,
@@ -26,7 +51,6 @@ pip install -r requirements.txt
 
 All defaults above match the finalized PiLENS configuration; every
 experiment in this manual uses them unless a flag is explicitly overridden.
-
 ## 2. Repository layout
 
 ```
@@ -34,12 +58,18 @@ PiLENS/
 ├── README.md                  -- this manual
 ├── requirements.txt
 ├── .gitignore
+├── check_dimensions.py        -- prints the tensor shape at every model layer
+│
+├── vignettes/                 -- graphical abstract and methodology figure
+│   ├── Graphical_Abstract.png
+│   └── Model_Architecture.png
+│
 ├── src/                       -- shared library, used by every script below
 │   ├── data.py                  FASTA loading, k-mer tokenization, vocabulary,
 │   │                            Dataset class, species auto-discovery
-│   ├── models.py                 PiLENS model definition (build_model)
-│   ├── engine.py                  train_model(), evaluate_model()
-│   └── utils.py                    seeding, JSON saving, curve plotting
+│   ├── models.py                PiLENS model definition (build_model)
+│   ├── engine.py                train_model(), evaluate_model()
+│   └── utils.py                 seeding, JSON saving, curve plotting
 │
 ├── experiments/
 │   ├── run_within_species.py  -- same-species prediction, plain train/test split
@@ -65,7 +95,8 @@ Datasets/{Species}_nega_samples.fa
 
 Species names are read directly from the filenames -- any number of
 species, any names, no fixed list. Both `run_within_species.py` and
-`run_cross_species.py` read from this same folder.
+`run_cross_species.py` read from this same folder; there is no separate
+splits/folds directory to prepare.
 
 ## 4. Usage
 
@@ -77,9 +108,9 @@ cross-validation, no pre-made folds):
 1. **80% train+val / 20% test**, stratified by class.
 2. The 80% train+val portion is further split **80% train / 20%
    validation**, stratified. The validation split is used only for early
-   stopping.
+   stopping -- it never touches the test set.
 
-A fresh PiLENS model is trained from scratch on the resulting train
+A fresh PirEmbed model is trained from scratch on the resulting train
 split and evaluated once on the test split. Results are reported directly
 as a single train/test outcome, not an average over multiple runs.
 
@@ -136,3 +167,23 @@ runs/{experiment}_{timestamp}/
 └── summary/...              aggregated JSON summaries described above
 ```
 
+## 6. Reproducibility
+
+Every run calls `set_seed()` from `src/utils.py` before each species
+(within-species) or each experiment direction (cross-species), which seeds
+Python/NumPy/PyTorch, enables deterministic CUDA/cuDNN algorithms, and
+forces single-threaded CPU execution. Two independent runs of the same
+command should produce identical metrics (timing fields aside).
+
+## 7. Sanity-checking the architecture
+
+`check_dimensions.py` prints the tensor shape after every layer of
+PirEmbed using a dummy batch, without touching `src/models.py` or any
+training run:
+
+```bash
+python check_dimensions.py --max_len 32 --batch_size 4
+```
+
+Useful for confirming a methodology-figure diagram (e.g. the Flatten
+layer's output size) matches what the code actually produces.
