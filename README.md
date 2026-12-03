@@ -166,24 +166,3 @@ runs/{experiment}_{timestamp}/
 │                            curve plots, "metrics.json", "predictions.csv"
 └── summary/...              aggregated JSON summaries described above
 ```
-
-## 6. Reproducibility
-
-Every run calls `set_seed()` from `src/utils.py` before each species
-(within-species) or each experiment direction (cross-species), which seeds
-Python/NumPy/PyTorch, enables deterministic CUDA/cuDNN algorithms, and
-forces single-threaded CPU execution. Two independent runs of the same
-command should produce identical metrics (timing fields aside).
-
-## 7. Sanity-checking the architecture
-
-`check_dimensions.py` prints the tensor shape after every layer of
-PirEmbed using a dummy batch, without touching `src/models.py` or any
-training run:
-
-```bash
-python check_dimensions.py --max_len 32 --batch_size 4
-```
-
-Useful for confirming a methodology-figure diagram (e.g. the Flatten
-layer's output size) matches what the code actually produces.
