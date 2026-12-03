@@ -11,7 +11,7 @@
 > **Status:** This work is currently **under review** at *Computational Biology and Chemistry* (Elsevier). The code and results here may change as the manuscript is revised.
 
 <p align="center">
-  <img src="assets/graphical_abstract.png" alt="Graphical abstract of PiLENS" width="100%">
+  <img src="vignettes/Graphical_Abstract.png" alt="Graphical abstract of PiLENS" width="100%">
 </p>
 <p align="center"><em>Graphical abstract.</em></p>
 
@@ -25,7 +25,7 @@ This repository implements piRNA prediction using **PiLENS**, a k-mer
 embedding-based 1D convolutional neural network (CNN).
 
 <p align="center">
-  <img src="assets/methodology.png" alt="PiLENS methodology and architecture" width="100%">
+  <img src="vignettes/Model_Architecture.png" alt="PiLENS methodology and architecture" width="100%">
 </p>
 <p align="center"><em>Figure 1. Overview of the PiLENS methodology: sequence encoding, embedding, 1D convolution, and classification.</em></p>
 
