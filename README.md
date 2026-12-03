@@ -25,7 +25,7 @@ This repository implements piRNA prediction using **PiLENS**, a k-mer
 embedding-based 1D convolutional neural network (CNN).
 
 <p align="center">
-  <img src="vignettes/Model_Architecture.png" alt="PiLENS methodology and architecture" width="100%">
+  <img src="vignettes/Model_Architecture.png" alt="PiLENS model architecture" width="100%">
 </p>
 <p align="center"><em>Figure 1. Overview of the proposed PiLENS architecture. Input sequences are tokenized, index-encoded, and passed through an embedding layer, followed by a 1D convolutional layer, max pooling, a fully connected layer, and a sigmoid output layer for piRNA/non-piRNA classification.</em></p>
 
@@ -60,7 +60,7 @@ PiLENS/
 ├── .gitignore
 ├── check_dimensions.py        -- prints the tensor shape at every model layer
 │
-├── vignettes/                 -- graphical abstract and methodology figure
+├── vignettes/                 -- graphical abstract and model architecture
 │   ├── Graphical_Abstract.png
 │   └── Model_Architecture.png
 │
