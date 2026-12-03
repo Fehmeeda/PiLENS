@@ -27,7 +27,7 @@ embedding-based 1D convolutional neural network (CNN).
 <p align="center">
   <img src="vignettes/Model_Architecture.png" alt="PiLENS methodology and architecture" width="100%">
 </p>
-<p align="center"><em>Figure 1. Overview of the PiLENS methodology: sequence encoding, embedding, 1D convolution, and classification.</em></p>
+<p align="center"><em>Figure 1. Overview of the proposed PiLENS architecture. Input sequences are tokenized, index-encoded, and passed through an embedding layer, followed by a 1D convolutional layer, max pooling, a fully connected layer, and a sigmoid output layer for piRNA/non-piRNA classification.</em></p>
 
 Before running any experiment, make sure your environment has Python 3.13
 and the packages listed in `requirements.txt` (torch, numpy, scikit-learn,
