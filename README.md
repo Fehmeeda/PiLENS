@@ -104,15 +104,15 @@ generated automatically from whichever species are present under
 python experiments/run_cross_species.py --data_root Datasets
 ```
 
-For three species (e.g. Human, Mouse, Drosophila) this generates and runs
+For three species (e.g. Human, Mouse, Fruit Fly) this generates and runs
 all nine directions in one command:
 ```
-Human to Mouse,              Human to Drosophila,
-Mouse to Human,               Mouse to Drosophila,
-Drosophila to Human,          Drosophila to Mouse,
-Human and Mouse to Drosophila,
-Human and Drosophila to Mouse,
-Mouse and Drosophila to Human
+Human to Mouse,              Human to Fruit Fly,
+Mouse to Human,               Mouse to Fruit Fly,
+Fruit Fly to Human,          Drosophila to Fruit Fly,
+Human and Mouse to Fruit Fly,
+Human and Fruit Fly to Mouse,
+Mouse and Fruit Fly to Human
 ```
 
 To restrict to specific species instead of auto-discovering all of them:
